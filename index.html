@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pink Python — تعلم البايثون بالعراقي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== SIDEBAR NAV ===== -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-icon">🐍</div>
+    <div class="brand-text">
+      <span class="brand-name">Pink Python</span>
+      <span class="brand-sub">تعلم البايثون</span>
+    </div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <a href="#" class="nav-item active" data-page="home">
+      <span class="nav-icon">🏠</span><span class="nav-label">الصفحة الرئيسية</span>
+    </a>
+    <a href="#" class="nav-item" data-page="courses">
+      <span class="nav-icon">📚</span><span class="nav-label">الدروس</span>
+    </a>
+    <a href="#" class="nav-item" data-page="terminal">
+      <span class="nav-icon">⌨️</span><span class="nav-label">Terminal</span>
+    </a>
+    <a href="#" class="nav-item" data-page="challenges">
+      <span class="nav-icon">⚡</span><span class="nav-label">التحديات</span>
+    </a>
+    <a href="#" class="nav-item" data-page="projects">
+      <span class="nav-icon">🚀</span><span class="nav-label">المشاريع</span>
+    </a>
+    <a href="#" class="nav-item" data-page="dictionary">
+      <span class="nav-icon">📖</span><span class="nav-label">قاموس Python</span>
+    </a>
+    <a href="#" class="nav-item" data-page="quizzes">
+      <span class="nav-icon">🎯</span><span class="nav-label">الاختبارات</span>
+    </a>
+    <a href="#" class="nav-item" data-page="community">
+      <span class="nav-icon">💬</span><span class="nav-label">المجتمع</span>
+    </a>
+    <a href="#" class="nav-item" data-page="profile">
+      <span class="nav-icon">👤</span><span class="nav-label">حسابي</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="xp-bar-mini">
+      <span class="xp-label">المستوى <span id="sidebar-level">1</span></span>
+      <div class="xp-track"><div class="xp-fill" id="sidebar-xp"></div></div>
+    </div>
+  </div>
+</aside>
+
+<!-- ===== MOBILE TOGGLE ===== -->
+<button class="mobile-toggle" id="mobileToggle">☰</button>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="main-content" id="mainContent">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-search">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" placeholder="دور عن درس، أمر، أو مثال..." />
+      <div class="search-results" id="searchResults"></div>
+    </div>
+    <div class="topbar-stats">
+      <div class="stat-chip">🔥 <span id="streakCount">0</span> يوم</div>
+      <div class="stat-chip">⭐ <span id="xpCount">0</span> XP</div>
+      <div class="stat-chip level-chip">Lv.<span id="levelCount">1</span></div>
+    </div>
+  </header>
+
+  <!-- ===== HOME PAGE ===== -->
+  <section class="page active" id="page-home">
+    <div class="hero-section">
+      <div class="hero-bg-glow"></div>
+      <div class="hero-content">
+        <div class="hero-badge">🐍 Pink Python 1.0</div>
+        <h1 class="hero-title">تعلم <span class="gradient-text">Python</span><br>بالأسلوب العراقي</h1>
+        <p class="hero-desc">هسه راح نبدأ رحلة تعلم البايثون من الصفر للاحتراف.<br>محتوى عراقي، أمثلة حقيقية، ومحرر كود تفاعلي.</p>
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="navigateTo('courses')">ابدأ الدروس 🚀</button>
+          <button class="btn-secondary" onclick="navigateTo('terminal')">جرب Terminal ⌨️</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><span class="hstat-num">8</span><span class="hstat-lbl">فصول</span></div>
+          <div class="hstat"><span class="hstat-num">50+</span><span class="hstat-lbl">درس</span></div>
+          <div class="hstat"><span class="hstat-num">100+</span><span class="hstat-lbl">مثال كود</span></div>
+          <div class="hstat"><span class="hstat-num">30+</span><span class="hstat-lbl">تحدي</span></div>
+        </div>
+      </div>
+      <div class="hero-code-preview">
+        <div class="code-window">
+          <div class="code-window-bar">
+            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+            <span class="window-title">hello_iraq.py</span>
+          </div>
+          <div class="code-window-body">
+            <div class="code-line"><span class="kw">print</span>(<span class="str">"أهلاً بيك بالبايثون! 🐍"</span>)</div>
+            <div class="code-line"></div>
+            <div class="code-line"><span class="cm"># هسه راح نتعلم سوا</span></div>
+            <div class="code-line"><span class="kw">name</span> = <span class="kw">input</span>(<span class="str">"شنو اسمك؟ "</span>)</div>
+            <div class="code-line"><span class="kw">print</span>(<span class="str">f"أهلاً {name}! 🎉"</span>)</div>
+            <div class="code-line"></div>
+            <div class="code-output">▶ أهلاً بيك بالبايثون! 🐍</div>
+            <div class="code-output cursor-blink">▶ شنو اسمك؟ _</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROGRESS OVERVIEW -->
+    <div class="section-title">تقدمك لحد الآن</div>
+    <div class="progress-cards">
+      <div class="progress-card">
+        <div class="pc-icon">📖</div>
+        <div class="pc-info">
+          <div class="pc-label">الدروس المكتملة</div>
+          <div class="pc-value"><span id="lessonsCompleted">0</span>/50</div>
+        </div>
+        <div class="pc-ring"><svg viewBox="0 0 36 36"><path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/><path class="ring-fill" id="lessonsRing" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/></svg></div>
+      </div>
+      <div class="progress-card">
+        <div class="pc-icon">⚡</div>
+        <div class="pc-info">
+          <div class="pc-label">التحديات المنجزة</div>
+          <div class="pc-value"><span id="challengesDone">0</span>/30</div>
+        </div>
+        <div class="pc-ring"><svg viewBox="0 0 36 36"><path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/><path class="ring-fill" id="challengesRing" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/></svg></div>
+      </div>
+      <div class="progress-card">
+        <div class="pc-icon">🏆</div>
+        <div class="pc-info">
+          <div class="pc-label">الإنجازات</div>
+          <div class="pc-value"><span id="achievementsDone">0</span>/10</div>
+        </div>
+        <div class="pc-ring"><svg viewBox="0 0 36 36"><path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/><path class="ring-fill" id="achievementsRing" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/></svg></div>
+      </div>
+      <div class="progress-card">
+        <div class="pc-icon">🎯</div>
+        <div class="pc-info">
+          <div class="pc-label">الاختبارات الناجحة</div>
+          <div class="pc-value"><span id="quizzesPassed">0</span>/8</div>
+        </div>
+        <div class="pc-ring"><svg viewBox="0 0 36 36"><path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/><path class="ring-fill" id="quizzesRing" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/></svg></div>
+      </div>
+    </div>
+
+    <!-- ACHIEVEMENTS -->
+    <div class="section-title">إنجازاتك 🏆</div>
+    <div class="achievements-grid" id="achievementsGrid"></div>
+
+    <!-- RECENT ACTIVITY -->
+    <div class="section-title">ابدأ من هنا 🎯</div>
+    <div class="quick-start-grid">
+      <div class="qs-card" onclick="navigateTo('courses')">
+        <div class="qs-icon">📚</div>
+        <div class="qs-title">الفصل الأول</div>
+        <div class="qs-desc">تعرف على Python وكيف تشتغل</div>
+      </div>
+      <div class="qs-card" onclick="navigateTo('terminal')">
+        <div class="qs-icon">⌨️</div>
+        <div class="qs-title">Terminal</div>
+        <div class="qs-desc">جرب الكود مباشرة هنا</div>
+      </div>
+      <div class="qs-card" onclick="navigateTo('challenges')">
+        <div class="qs-icon">⚡</div>
+        <div class="qs-title">أول تحدي</div>
+        <div class="qs-desc">حل مشكلة بسيطة واربح XP</div>
+      </div>
+      <div class="qs-card" onclick="navigateTo('projects')">
+        <div class="qs-icon">🚀</div>
+        <div class="qs-title">مشروعك الأول</div>
+        <div class="qs-desc">آلة حاسبة بالبايثون</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COURSES PAGE ===== -->
+  <section class="page" id="page-courses">
+    <div class="page-header">
+      <h2 class="page-title">📚 الدروس</h2>
+      <p class="page-desc">هسه راح نتعلم البايثون خطوة بخطوة من الأساسيات للمتقدم</p>
+    </div>
+
+    <!-- Chapters Grid -->
+    <div class="chapters-grid" id="chaptersGrid"></div>
+
+    <!-- Lesson View (hidden by default) -->
+    <div class="lesson-view" id="lessonView" style="display:none">
+      <div class="lesson-nav">
+        <button class="btn-back" onclick="closeLessonView()">← رجوع للدروس</button>
+        <div class="lesson-breadcrumb" id="lessonBreadcrumb"></div>
+      </div>
+      <div class="lesson-container">
+        <div class="lesson-main">
+          <div class="lesson-header-bar">
+            <h2 class="lesson-title" id="lessonTitle"></h2>
+            <div class="lesson-meta" id="lessonMeta"></div>
+          </div>
+          <div class="lesson-content" id="lessonContent"></div>
+          <div class="lesson-footer-nav">
+            <button class="btn-secondary" id="prevLessonBtn" onclick="navigateLesson(-1)">← الدرس السابق</button>
+            <button class="btn-primary complete-btn" id="completeLessonBtn" onclick="completeLesson()">أكملت الدرس ✅</button>
+            <button class="btn-secondary" id="nextLessonBtn" onclick="navigateLesson(1)">الدرس التالي →</button>
+          </div>
+        </div>
+        <div class="lesson-sidebar-panel">
+          <div class="lesson-toc" id="lessonTOC"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TERMINAL PAGE ===== -->
+  <section class="page" id="page-terminal">
+    <div class="page-header">
+      <h2 class="page-title">⌨️ محرر الكود التفاعلي</h2>
+      <p class="page-desc">اكتب الكود وشوف النتيجة مباشرة — يشتغل Python حقيقي بالمتصفح</p>
+    </div>
+    <div class="editor-workspace">
+      <div class="editor-panel">
+        <div class="editor-topbar">
+          <div class="editor-tabs">
+            <div class="editor-tab active">main.py</div>
+            <button class="tab-add">+ ملف جديد</button>
+          </div>
+          <div class="editor-actions">
+            <button class="btn-icon" onclick="clearEditor()" title="مسح">🗑️</button>
+            <button class="btn-icon" onclick="copyCode()" title="نسخ">📋</button>
+            <button class="run-btn" onclick="runCode()" id="runBtn">▶ تشغيل</button>
+          </div>
+        </div>
+        <div class="editor-body">
+          <div class="line-numbers" id="lineNumbers">1</div>
+          <textarea class="code-editor" id="codeEditor" spellcheck="false" placeholder="# اكتب كودك هنا...
+print('مرحبا بالعالم! 🌍')"></textarea>
+        </div>
+      </div>
+      <div class="terminal-panel">
+        <div class="terminal-topbar">
+          <div class="terminal-title">
+            <span class="terminal-dot"></span>Terminal Output
+          </div>
+          <button class="btn-icon" onclick="clearTerminal()">🗑️ مسح</button>
+        </div>
+        <div class="terminal-output" id="terminalOutput">
+          <div class="terminal-welcome">
+            <div class="tw-line">Pink Python Terminal v1.0</div>
+            <div class="tw-line">اكتب كودك بالشمال وضغط <span class="kbd">Run</span></div>
+            <div class="tw-line tw-dim">──────────────────────────</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Quick Examples -->
+    <div class="section-title" style="margin-top:2rem">أمثلة سريعة 💡</div>
+    <div class="snippet-grid">
+      <div class="snippet-card" onclick="loadSnippet('hello')">
+        <div class="snip-title">Hello World</div>
+        <div class="snip-code">print("Hello!")</div>
+      </div>
+      <div class="snippet-card" onclick="loadSnippet('variables')">
+        <div class="snip-title">المتغيرات</div>
+        <div class="snip-code">x = 5<br>y = "Iraq"</div>
+      </div>
+      <div class="snippet-card" onclick="loadSnippet('loop')">
+        <div class="snip-title">حلقة For</div>
+        <div class="snip-code">for i in range(5):<br>&nbsp;&nbsp;print(i)</div>
+      </div>
+      <div class="snippet-card" onclick="loadSnippet('function')">
+        <div class="snip-title">الدوال</div>
+        <div class="snip-code">def greet(name):<br>&nbsp;&nbsp;return f"Hi {name}"</div>
+      </div>
+      <div class="snippet-card" onclick="loadSnippet('list')">
+        <div class="snip-title">القوائم</div>
+        <div class="snip-code">nums = [1,2,3,4,5]<br>print(sum(nums))</div>
+      </div>
+      <div class="snippet-card" onclick="loadSnippet('dict')">
+        <div class="snip-title">القواميس</div>
+        <div class="snip-code">person = {<br>&nbsp;&nbsp;"name": "Ali"<br>}</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CHALLENGES PAGE ===== -->
+  <section class="page" id="page-challenges">
+    <div class="page-header">
+      <h2 class="page-title">⚡ التحديات البرمجية</h2>
+      <p class="page-desc">حل التحديات واكسب XP وارتق بمستواك</p>
+    </div>
+    <div class="challenges-filter">
+      <button class="filter-btn active" onclick="filterChallenges('all')">الكل</button>
+      <button class="filter-btn" onclick="filterChallenges('easy')">🟢 سهل</button>
+      <button class="filter-btn" onclick="filterChallenges('medium')">🟡 متوسط</button>
+      <button class="filter-btn" onclick="filterChallenges('hard')">🔴 صعب</button>
+    </div>
+    <div class="challenges-list" id="challengesList"></div>
+
+    <!-- Challenge Modal -->
+    <div class="modal-overlay" id="challengeModal" style="display:none">
+      <div class="modal-box challenge-modal-box">
+        <button class="modal-close" onclick="closeChallengeModal()">✕</button>
+        <div class="challenge-modal-content" id="challengeModalContent"></div>
+        <div class="challenge-editor-area">
+          <div class="editor-topbar" style="border-radius: 8px 8px 0 0;">
+            <div class="editor-tabs"><div class="editor-tab active">solution.py</div></div>
+            <button class="run-btn" onclick="runChallengeCode()">▶ تشغيل وتحقق</button>
+          </div>
+          <div class="editor-body" style="height:200px">
+            <div class="line-numbers" id="challengeLineNums">1</div>
+            <textarea class="code-editor" id="challengeEditor" spellcheck="false"></textarea>
+          </div>
+          <div class="terminal-output" id="challengeOutput" style="height:100px; margin-top:0; border-radius:0 0 8px 8px;"></div>
+        </div>
+        <div class="challenge-result" id="challengeResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS PAGE ===== -->
+  <section class="page" id="page-projects">
+    <div class="page-header">
+      <h2 class="page-title">🚀 المشاريع العملية</h2>
+      <p class="page-desc">ابني مشاريع حقيقية خطوة بخطوة</p>
+    </div>
+    <div class="projects-grid" id="projectsGrid"></div>
+
+    <!-- Project View -->
+    <div class="project-view" id="projectView" style="display:none">
+      <button class="btn-back" onclick="closeProjectView()">← رجوع للمشاريع</button>
+      <div id="projectViewContent"></div>
+    </div>
+  </section>
+
+  <!-- ===== DICTIONARY PAGE ===== -->
+  <section class="page" id="page-dictionary">
+    <div class="page-header">
+      <h2 class="page-title">📖 قاموس Python</h2>
+      <p class="page-desc">كل أوامر Python بشرح بسيط وأمثلة</p>
+    </div>
+    <div class="dict-search-bar">
+      <input type="text" id="dictSearch" placeholder="دور عن أمر..." oninput="filterDictionary(this.value)">
+    </div>
+    <div class="dict-categories" id="dictCategories"></div>
+    <div class="dict-grid" id="dictGrid"></div>
+  </section>
+
+  <!-- ===== QUIZZES PAGE ===== -->
+  <section class="page" id="page-quizzes">
+    <div class="page-header">
+      <h2 class="page-title">🎯 الاختبارات</h2>
+      <p class="page-desc">اختبر فهمك بعد كل فصل</p>
+    </div>
+    <div class="quizzes-grid" id="quizzesGrid"></div>
+
+    <!-- Quiz Taking View -->
+    <div class="quiz-view" id="quizView" style="display:none">
+      <button class="btn-back" onclick="closeQuizView()">← رجوع</button>
+      <div id="quizContent"></div>
+    </div>
+  </section>
+
+  <!-- ===== COMMUNITY PAGE ===== -->
+  <section class="page" id="page-community">
+    <div class="page-header">
+      <h2 class="page-title">💬 المجتمع</h2>
+      <p class="page-desc">اسأل وشارك وتعلم سوا</p>
+    </div>
+    <div class="community-layout">
+      <div class="community-posts" id="communityPosts"></div>
+      <div class="community-sidebar">
+        <div class="ask-form">
+          <h3>اطرح سؤالك 💬</h3>
+          <input type="text" id="postTitle" placeholder="عنوان السؤال...">
+          <textarea id="postBody" placeholder="اشرح سؤالك هنا..."></textarea>
+          <button class="btn-primary" onclick="addPost()">نشر السؤال</button>
+        </div>
+        <div class="top-contributors">
+          <h3>أفضل المشاركين 🏆</h3>
+          <div id="topContributors"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROFILE PAGE ===== -->
+  <section class="page" id="page-profile">
+    <div class="profile-hero">
+      <div class="profile-avatar" id="profileAvatar">🐍</div>
+      <div class="profile-info">
+        <h2 id="profileName">Python Learner</h2>
+        <div class="profile-level-badge" id="profileBadge">Python Beginner</div>
+        <div class="profile-xp-bar">
+          <div class="xp-bar-track"><div class="xp-bar-fill" id="profileXpBar"></div></div>
+          <span id="profileXpText">0 / 200 XP</span>
+        </div>
+      </div>
+      <button class="btn-secondary" onclick="editProfile()">تعديل الملف</button>
+    </div>
+    <div class="profile-stats-grid">
+      <div class="pstat-card"><div class="pstat-icon">📖</div><div class="pstat-num" id="p-lessons">0</div><div class="pstat-lbl">دروس مكتملة</div></div>
+      <div class="pstat-card"><div class="pstat-icon">⚡</div><div class="pstat-num" id="p-challenges">0</div><div class="pstat-lbl">تحديات</div></div>
+      <div class="pstat-card"><div class="pstat-icon">🔥</div><div class="pstat-num" id="p-streak">0</div><div class="pstat-lbl">أيام متتالية</div></div>
+      <div class="pstat-card"><div class="pstat-icon">⭐</div><div class="pstat-num" id="p-xp">0</div><div class="pstat-lbl">XP Points</div></div>
+    </div>
+    <div class="section-title">إنجازاتك 🏆</div>
+    <div class="achievements-grid" id="profileAchievements"></div>
+  </section>
+
+</main>
+
+<!-- ===== NOTIFICATION ===== -->
+<div class="notification" id="notification">
+  <div class="notif-icon" id="notifIcon"></div>
+  <div class="notif-text" id="notifText"></div>
+</div>
+
+<!-- ===== LEVEL UP OVERLAY ===== -->
+<div class="level-up-overlay" id="levelUpOverlay" style="display:none">
+  <div class="level-up-box">
+    <div class="lu-emoji">🎉</div>
+    <div class="lu-title">ارتقيت مستوى!</div>
+    <div class="lu-level" id="luLevel"></div>
+    <div class="lu-badge" id="luBadge"></div>
+    <button class="btn-primary" onclick="closeLevelUp()">هلا وغلا! 🚀</button>
+  </div>
+</div>
+
+<!-- Load Pyodide -->
+<script src="https://cdn.jsdelivr.net/pyodide/v0.24.1/full/pyodide.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
